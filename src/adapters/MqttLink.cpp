@@ -75,7 +75,12 @@ void MqttLink::connect()
 {
     const std::string resolvedHost = brokerAddressResolver_.resolve(kMdnsHostname, fallbackHost_);
     client_.setServer(resolvedHost.c_str(), port_);
-    client_.connect(clientId_.c_str(), willTopic_.c_str(), 1, true, willMessage_.c_str());
+    const bool alreadyConnected = client_.connected();
+    const bool connected = client_.connect(clientId_.c_str(), willTopic_.c_str(), 1, true, willMessage_.c_str());
+    if (connected && !alreadyConnected)
+    {
+        ++connectionEpoch_;
+    }
     lastAttemptMs_ = clock_.nowMilliseconds();
 
     // PubSubClient forgets subscriptions across a dropped session - replay

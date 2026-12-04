@@ -5,6 +5,7 @@
 #include <WiFiClient.h>
 #include <PubSubClient.h>
 
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <utility>
@@ -24,6 +25,10 @@ public:
     void poll();
     bool connected();
 
+    // Changes only when a new MQTT session connects. Compare for equality
+    // across polls, since the counter can wrap.
+    [[nodiscard]] std::uint32_t connectionEpoch() const { return connectionEpoch_; }
+
     void publish(const std::string& topic, const std::string& payload, bool retained) override;
     void subscribe(const std::string& topic, std::function<void(const std::string&)> handler) override;
 
@@ -42,6 +47,7 @@ private:
     WiFiClient wifiClient_;
     PubSubClient client_;
     unsigned long lastAttemptMs_ = 0;
+    std::uint32_t connectionEpoch_ = 0;
     std::vector<std::pair<std::string, std::function<void(const std::string&)>>> handlers_;
 };
 
