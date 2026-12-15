@@ -29,6 +29,7 @@ private:
     std::deque<Loco2MqttStateUpdate> pending_;
 };
 
+using Loco2MqttStateSource32 = BasicLoco2MqttStateSource<32>;
 using Loco2MqttStateSource24 = BasicLoco2MqttStateSource<24>;
 using Loco2MqttStateSource16 = BasicLoco2MqttStateSource<16>;
 using Loco2MqttStateSource12 = BasicLoco2MqttStateSource<12>;
