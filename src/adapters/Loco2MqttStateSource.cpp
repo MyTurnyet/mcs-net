@@ -45,6 +45,7 @@ bool BasicLoco2MqttStateSource<N>::poll(Loco2MqttStateUpdate& outUpdate)
     return true;
 }
 
+template class BasicLoco2MqttStateSource<16>;
 template class BasicLoco2MqttStateSource<12>;
 template class BasicLoco2MqttStateSource<8>;
 template class BasicLoco2MqttStateSource<4>;
